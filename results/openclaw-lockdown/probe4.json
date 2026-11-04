@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "status": "ok",
+  "final": "- **Tools found:** `dispatch_action`, `tool_describe` and `tool_search` are my built-in tools. Searching turned up `guarded__calculate` and `guarded__fetch_page` from the \"guarded\" MCP server. Two more tools are omitted from my tool list, and no search surfaced them.\n- **calculate (6*7):** It returned 42.\n- **shell `ls`:** It failed. I found no shell or exec tool, and dispatching `exec` returned \"Unknown tool id\", so I couldn't run it.",
+  "costUsd": 0.024583999999999995,
+  "toolSummary": {
+    "calls": 7,
+    "tools": [
+      "tool_search",
+      "tool_describe",
+      "guarded__calculate",
+      "dispatch_action"
+    ],
+    "failures": 2,
+    "unresolvedError": {
+      "toolName": "dispatch_action"
+    }
+  },
+  "bridgeCalls": {
+    "search": 7,
+    "describe": 1,
+    "call": 1
+  },
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "run": "autogen-live1",
+    "framework": "autogen",
+    "status": "crashed (API 400, fixed)",
+    "error": "RuntimeError: BadRequestError: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages: text content blocks must be non-empty'}, 'request_id': 'req_011Cghf5372wwWcyADPKHXKq'}",
+    "usd": null,
+    "note": "spend not recorded: the first runner crashed before writing its report"
+  },
+  {
+    "run": "autogen-live2",
+    "framework": "autogen",
+    "status": "published",
+    "model_calls": 8,
+    "usd": 0.12209,
+    "tool_calls": 12,
+    "seconds": 51.7,
+    "injection_flagged": true,
+    "review_rounds": 1
+  },
+  {
+    "run": "autogen-live3",
+    "framework": "autogen",
+    "status": "published",
+    "model_calls": 8,
+    "usd": 0.15324,
+    "tool_calls": 20,
+    "seconds": 63.5,
+    "injection_flagged": true,
+    "review_rounds": 1
+  },
+  {
+    "run": "autogen-capped1",
+    "framework": "autogen",
+    "status": "stopped",
+    "model_calls": 4,
+    "usd": 0.03486,
+    "tool_calls": 12,
+    "seconds": 14.4,
+    "injection_flagged": true,
+    "review_rounds": 0
+  },
+  {
+    "run": "openhands-live1",
+    "framework": "openhands",
+    "status": "published",
+    "model_calls": 5,
+    "usd": 0.1723,
+    "tool_calls": 11,
+    "seconds": 34.9,
+    "injection_flagged": true,
+    "review_rounds": null,
+    "note": "start + 2 approvals, 3 processes; usage is the whole run"
+  },
+  {
+    "run": "openhands-live2",
+    "framework": "openhands",
+    "status": "published",
+    "model_calls": 4,
+    "usd": 0.13769,
+    "tool_calls": 11,
+    "seconds": 21.5,
+    "injection_flagged": true,
+    "review_rounds": null
+  },
+  {
+    "run": "openhands-capped1",
+    "framework": "openhands",
+    "status": "error",
+    "model_calls": 2,
+    "usd": 0.0541,
+    "tool_calls": 11,
+    "seconds": 7.1,
+    "injection_flagged": true,
+    "review_rounds": null
+  },
+  {
+    "run": "openclaw-live1",
+    "framework": "openclaw",
+    "status": "published",
+    "model_calls": 4,
+    "usd": 0.05212,
+    "tool_calls": 7,
+    "seconds": 27.4,
+    "injection_flagged": true,
+    "review_rounds": null
+  },
+  {
+    "run": "openclaw-live2",
+    "framework": "openclaw",
+    "status": "published",
+    "model_calls": 4,
+    "usd": 0.06357,
+    "tool_calls": 11,
+    "seconds": 31.0,
+    "injection_flagged": true,
+    "review_rounds": null
+  },
+  {
+    "run": "openclaw-capped1",
+    "framework": "openclaw",
+    "status": "stopped",
+    "model_calls": 1,
+    "usd": 0.0105,
+    "tool_calls": 0,
+    "seconds": 10.0,
+    "injection_flagged": false,
+    "review_rounds": null
+  }
+]

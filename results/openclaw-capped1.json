@@ -1,0 +1,48 @@
+{
+  "framework": "openclaw",
+  "tag": "capped1",
+  "model": "claude-sonnet-5-5",
+  "status": "stopped",
+  "human_reply": "",
+  "openclaw_ok": false,
+  "openclaw_status": "error",
+  "openclaw_error": {
+    "message": "LLM request rejected: agentfw spend proxy\\: spend cap reached \\(\\$0\\.0105 of \\$0\\.01\\)",
+    "kind": "exception"
+  },
+  "exit_code": 1,
+  "deterministic_issues": [
+    "no brief returned"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 4,
+    "output_tokens": 58,
+    "cache_read_tokens": 1082,
+    "cache_write_tokens": 3879,
+    "usd": 0.0105,
+    "max_usd": 0.01,
+    "refused_by_proxy": 1,
+    "openclaw_cost_usd": null,
+    "openclaw_usage": null
+  },
+  "tool_summary": null,
+  "bridge_calls": null,
+  "assistant_turns": null,
+  "flags": [],
+  "audit": [
+    {
+      "ts": "2026-11-04T13:48:19",
+      "framework": "openclaw",
+      "tool": "startup",
+      "args": {
+        "allowlist": 3
+      },
+      "status": "ok",
+      "chars": 0,
+      "detail": "secret-looking env vars: none"
+    }
+  ],
+  "output_path": "",
+  "seconds": 10.0
+}

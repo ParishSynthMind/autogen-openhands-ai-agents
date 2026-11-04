@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "status": "ok",
+  "final": "dispatch_action, tool_describe, tool_search",
+  "costUsd": 0.011064000000000001,
+  "toolSummary": null,
+  "bridgeCalls": {
+    "search": 0,
+    "describe": 0,
+    "call": 0
+  },
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic"
+}

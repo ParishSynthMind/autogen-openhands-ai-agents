@@ -1,0 +1,10 @@
+# AutoGen team + OpenClaw runner (spend proxy, MCP tool server). Python 3.10+, tested on 3.12.
+autogen-agentchat==0.7.5
+autogen-core==0.7.5
+autogen-ext[anthropic]==0.7.5
+tiktoken==0.14.0          # needed by autogen-ext's Anthropic client but not pulled in by the extra
+anthropic==2.4.0
+httpx==0.28.1
+mcp==1.30.0
+pytest==9.2.0
+ruff==0.17.3

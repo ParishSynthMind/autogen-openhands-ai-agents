@@ -1,0 +1,6 @@
+# OpenHands Software Agent SDK. Python 3.12+. Kept in its own venv: it pins its own litellm and anthropic.
+openhands-sdk==1.59.0
+httpx==0.28.1
+mcp==1.30.0
+pytest==9.2.0
+ruff==0.17.3

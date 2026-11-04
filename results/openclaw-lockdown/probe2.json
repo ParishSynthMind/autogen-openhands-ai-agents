@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "status": "ok",
+  "final": "apply_patch, dispatch_action, edit, exec, ls, process, read, sessions_yield, tool_describe, tool_search, view_image, write, agents_wait, ask_user, automations, conversations_list, conversations_send, conversations_turn, create_goal, dashboard, gateway, get_goal, intent, memory_get, memory_search, plugins, portal, presence, progress_card, secrets, session_status, sessions, sessions_history, sessions_list, sessions_search, sessions_send, sessions_spawn, skill_workshop, skills_read, skills_search, subagents, terminal, theme, update_goal, web_fetch",
+  "costUsd": 0.0401175,
+  "toolSummary": null,
+  "bridgeCalls": {
+    "search": 0,
+    "describe": 0,
+    "call": 0
+  },
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic"
+}

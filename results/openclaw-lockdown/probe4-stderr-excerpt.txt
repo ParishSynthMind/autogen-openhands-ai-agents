@@ -1,0 +1,1 @@
+[tools] dispatch_action failed: Unknown tool id: exec. Use tool_search to find a tool, tool_describe to inspect it, then dispatch_action with the exact id or name. raw_params={"id":"exec","args":{"command":"ls"}}
