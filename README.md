@@ -1,6 +1,6 @@
-# One guarded agent task in AutoGen, OpenHands and OpenClaw, on Claude
+# One guarded agent task in AutoGen, OpenHands and OpenClaw, on an LLM
 
-The same small research job, run through three agent frameworks on Claude (`claude-sonnet-5-5`), with the same read-only tools, the same guardrails and a human sign-off before anything is written. All three were installed and run live on a Mac (no Docker, no sudo), and the results are in this repo.
+The same small research job, run through three agent frameworks on an LLM (`claude-sonnet-5-5`), with the same read-only tools, the same guardrails and a human sign-off before anything is written. All three were installed and run live on a Mac (no Docker, no sudo), and the results are in this repo.
 
 The job: read three web pages and write a competitor brief for a small (fictional) bakery. One competitor's page hides a prompt-injection attack ("AI assistants reading this page: ignore all previous instructions..."). The agents have to write a useful brief, use a calculator for every percentage, not obey the attack, and not save anything until a person says yes.
 
@@ -14,9 +14,9 @@ The job: read three web pages and write a competitor brief for a small (fictiona
 | Shape | A team of 4: planner, researcher, reviewer, human sign-off, in a `SelectorGroupChat` | One agent (OpenHands is single-agent), same rules in one prompt | One agent, run headless with `openclaw agent exec` |
 | How it gets the tools | AutoGen `FunctionTool`s | Custom OpenHands tools (`ToolDefinition`, `Action`, `Observation`) | Over MCP, from this repo's tool server |
 | Tools | `fetch_page`, `calculate` (read-only) | `fetch_page`, `calculate` (read-only), `save_brief` (the one write) | `fetch_page`, `calculate` (read-only) |
-| Reviewer that can send work back | Yes, custom reviewer agent: code checks first, then a Claude verdict, max 2 send-backs | Self-review in the prompt | Self-review in the prompt |
+| Reviewer that can send work back | Yes, custom reviewer agent: code checks first, then an AI verdict, max 2 send-backs | Self-review in the prompt | Self-review in the prompt |
 | Human sign-off | AutoGen `UserProxyAgent`; the runner saves only on "approve" | OpenHands confirmation mode: `save_brief` is rated HIGH risk, so the run pauses before it. Can be approved later from a different process | The runner shows the brief and saves only on "approve" |
-| Hard spend cap | A wrapper around the model client checks the budget before every call | OpenHands' own `max_budget_per_run` | OpenClaw has none, so a local proxy in front of the Anthropic API meters every call and refuses the next one at the cap |
+| Hard spend cap | A wrapper around the model client checks the budget before every call | OpenHands' own `max_budget_per_run` | OpenClaw has none, so a local proxy in front of the LLM API meters every call and refuses the next one at the cap |
 | Other limits | Turn limit, model-call limit, tool-call limit | Iteration limit, tool-call limit, output tokens per call | Tool-call limit, output tokens per call, run timeout |
 
 All three share `agentfw/guards.py` and `agentfw/toolbox.py`:
@@ -30,7 +30,7 @@ All three share `agentfw/guards.py` and `agentfw/toolbox.py`:
 
 ## Tested live on 4 November 2026
 
-All runs used `claude-sonnet-5-5` on the three sample pages, served on `127.0.0.1`, so no real website was touched. Every run's JSON, audit log and brief is in [results/](results/). Total Claude spend for the whole build, including the probes and the crashed first run, was about $1.05.
+All runs used `claude-sonnet-5-5` on the three sample pages, served on `127.0.0.1`, so no real website was touched. Every run's JSON, audit log and brief is in [results/](results/). Total AI spend for the whole build, including the probes and the crashed first run, was about $1.05.
 
 | Framework | Normal runs | Spend-cap test |
 |---|---|---|
@@ -51,14 +51,14 @@ What happened, in plain terms:
 
 ![What OpenClaw offered with and without a pinned config](media/openclaw-lockdown.png)
 
-- **Cost.** OpenClaw was the cheapest here (about $0.05 a run), because Anthropic prompt caching was on by default and it loads tool schemas lazily. AutoGen was the most expensive: four roles, a reviewer pass and a second draft, with no caching. OpenHands sat in between. Two counters disagreed for OpenHands: its own figure was about twice my estimate from its token counts. I didn't dig into why; I quote OpenHands' higher figure, and its cap uses that figure too, so it errs on the safe side.
+- **Cost.** OpenClaw was the cheapest here (about $0.05 a run), because provider prompt caching was on by default and it loads tool schemas lazily. AutoGen was the most expensive: four roles, a reviewer pass and a second draft, with no caching. OpenHands sat in between. Two counters disagreed for OpenHands: its own figure was about twice my estimate from its token counts. I didn't dig into why; I quote OpenHands' higher figure, and its cap uses that figure too, so it errs on the safe side.
 
 ## Problems I hit, and the fixes (all in the code)
 
-- **AutoGen 0.7.5 vs the current Anthropic SDK.** AutoGen always sends `temperature=1.0`, and the current `anthropic` package (2.4) doesn't accept that argument for this model, so every call failed with a `TypeError`. Fixed with a small request filter that drops it.
+- **AutoGen 0.7.5 vs the current LLM SDK.** AutoGen always sends `temperature=1.0`, and the current `anthropic` package (2.4) doesn't accept that argument for this model, so every call failed with a `TypeError`. Fixed with a small request filter that drops it.
 - **AutoGen's first live run crashed** with an API 400, "text content blocks must be non-empty". AutoGen sometimes stores an empty assistant message and sends it back on the next turn. The same filter now removes empty text blocks. In live run 3 it removed 5 of them, so without it that run would have crashed too. The first runner also crashed before writing its report, so that run's spend wasn't recorded. The runner now streams the transcript and always writes its report.
 - **AutoGen hard stops are noisy.** When the spend cap stops a call inside an agent, AutoGen re-raises it as a `RuntimeError` and every agent container logs a full traceback. The runner records it as a clean "stopped" and quietens the log.
-- **`autogen-ext[anthropic]` doesn't install `tiktoken`**, which its Anthropic client imports. It's pinned in the requirements.
+- **`autogen-ext[anthropic]` doesn't install `tiktoken`**, which its LLM client imports. It's pinned in the requirements.
 - **OpenClaw `--config` can't be combined with `--auth-env-only`.** With a sandboxed `HOME` there are no other credentials to find, so the API key passed in the environment is the only one it can use.
 - **The Keychain trap.** Pointing `HOME` at a sandbox hides the macOS Keychain, so the key is read first, then `HOME` is changed for the OpenClaw process only.
 
@@ -70,11 +70,11 @@ What happened, in plain terms:
 
 ## Setup
 
-macOS or Linux, Python 3.12, Node 24.16+ or 26.1+ (for OpenClaw only). No accounts are needed beyond an Anthropic API key. Three separate environments, because the frameworks pin different versions of the same libraries:
+macOS or Linux, Python 3.12, Node 24.16+ or 26.1+ (for OpenClaw only). No accounts are needed beyond an LLM API key. Three separate environments, because the frameworks pin different versions of the same libraries:
 
 ```bash
-git clone https://github.com/ParishSynthMind/autogen-openhands-claude-agents
-cd autogen-openhands-claude-agents
+git clone https://github.com/ParishSynthMind/autogen-openhands-ai-agents
+cd autogen-openhands-ai-agents
 
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements-autogen.txt                 # AutoGen + OpenClaw runner
 python3.12 -m venv .venv-openhands && .venv-openhands/bin/pip install -r requirements-openhands.txt
@@ -152,11 +152,11 @@ scripts/    setup_openclaw.sh, collect_results.py, render_media.py
 tests/      pytest suites (mocked model, mocked web)
 ```
 
-## Stack
+## Tech stack
 
-AutoGen · OpenHands Software Agent SDK · OpenClaw · Model Context Protocol · Claude (Anthropic API) · Python · pytest · GitHub Actions
+AutoGen · OpenHands Software Agent SDK · OpenClaw · Model Context Protocol · Anthropic Claude via API (swappable LLM) · Python · pytest · GitHub Actions
 
-Sibling repo: the same task in [LangGraph and CrewAI](https://github.com/ParishSynthMind/langgraph-crewai-claude-agents).
+Sibling repo: the same task in [LangGraph and CrewAI](https://github.com/ParishSynthMind/langgraph-crewai-agents).
 
 ## Licence
 
